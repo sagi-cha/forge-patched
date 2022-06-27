@@ -7,3 +7,4 @@ gschemas.compiled
 *.mo
 po/forge.pot
 .vscode
+node_modules
