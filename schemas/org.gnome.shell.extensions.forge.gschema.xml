@@ -153,6 +153,33 @@
             <summary>Timestamp to trigger window overrides reload</summary>
         </key>
 
+        <!-- New window placement -->
+        <key type="s" name="new-window-placement">
+            <default>'focused'</default>
+            <summary>Where to place a new window: 'focused' splits the focused window, 'largest' splits the largest window</summary>
+        </key>
+
+        <key type="s" name="new-window-monitor">
+            <default>'cursor'</default>
+            <summary>Which monitor receives a new window: 'cursor' (pointer monitor), 'focused-window' (focused window's monitor), 'gnome' (leave it to GNOME)</summary>
+        </key>
+
+        <!-- Animations -->
+        <key type="s" name="window-animation-style">
+            <default>'default'</default>
+            <summary>Window open/close/minimize animation style: 'default' (native GNOME), 'hyprland' (bouncy overshoot), 'glide' (smooth slide)</summary>
+        </key>
+
+        <key type="i" name="window-animation-duration">
+            <default>300</default>
+            <summary>Duration in milliseconds for window animations</summary>
+        </key>
+
+        <key type="s" name="workspace-animation-style">
+            <default>'none'</default>
+            <summary>Workspace switch animation style: 'none' (default GNOME), 'slide' (windows slide, wallpaper static), 'swing' (Hyprland-style overshoot, wallpaper static)</summary>
+        </key>
+
     </schema>
     <schema id="org.gnome.shell.extensions.forge.keybindings" path="/org/gnome/shell/extensions/forge/keybindings/">
         <!-- Keybinding Settings -->
