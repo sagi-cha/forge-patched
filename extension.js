@@ -33,7 +33,7 @@ import { ExtensionThemeManager } from "./lib/extension/extension-theme-manager.j
 export default class ForgeExtension extends Extension {
   enable() {
     this.settings = this.getSettings();
-    this.kbdSettings = this.getSettings("org.gnome.shell.extensions.forge.keybindings");
+    this.kbdSettings = this.getSettings("org.gnome.shell.extensions.forge-patched.keybindings");
     Logger.init(this.settings);
     Logger.info("enable");
 

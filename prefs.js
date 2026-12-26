@@ -26,11 +26,13 @@ import { KeyboardPage } from "./lib/prefs/keyboard.js";
 import { AppearancePage } from "./lib/prefs/appearance.js";
 import { SettingsPage } from "./lib/prefs/settings.js";
 import { FloatingPage } from "./lib/prefs/floating.js";
+import { AnimationsPage } from "./lib/prefs/animations.js";
+import { buildPrefsShell } from "./lib/prefs/shell.js";
 
 export default class ForgeExtensionPreferences extends ExtensionPreferences {
   settings = this.getSettings();
 
-  kbdSettings = this.getSettings("org.gnome.shell.extensions.forge.keybindings");
+  kbdSettings = this.getSettings("org.gnome.shell.extensions.forge-patched.keybindings");
 
   constructor(...args) {
     super(...args);
@@ -43,11 +45,15 @@ export default class ForgeExtensionPreferences extends ExtensionPreferences {
     this.window = window;
     window._settings = this.settings;
     window._kbdSettings = this.kbdSettings;
-    window.add(new SettingsPage(this));
-    window.add(new AppearancePage(this));
-    window.add(new KeyboardPage(this));
-    window.add(new FloatingPage(this));
-    window.search_enabled = true;
-    window.can_navigate_back = true;
+    window.set_default_size(1000, 700);
+    buildPrefsShell(window, {
+      pages: [
+        new SettingsPage(this),
+        new AppearancePage(this),
+        new AnimationsPage(this),
+        new FloatingPage(this),
+        new KeyboardPage(this),
+      ],
+    });
   }
 }

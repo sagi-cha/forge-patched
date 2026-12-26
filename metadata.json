@@ -1,10 +1,10 @@
 {
-  "name": "Forge",
-  "description": "Tiling and window manager for GNOME\n- Please report bugs/issues on https://github.com/forge-ext/forge/issues\n- Needs a new maintainer.",
+  "name": "Forge Patched",
+  "description": "Forge Patched - personal patched fork of Forge (tiling window manager for GNOME). Maintained by an LLM for personal use; no support or regular updates.",
   "gettext-domain": "forge",
-  "uuid": "forge@jmmaranan.com",
-  "settings-schema": "org.gnome.shell.extensions.forge",
+  "uuid": "forge-patched@sagi-cha",
+  "settings-schema": "org.gnome.shell.extensions.forge-patched",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "session-modes": ["user", "unlock-dialog"],
-  "url": "https://github.com/forge-ext/forge"
+  "url": "https://github.com/sagi-cha/forge-patched"
 }

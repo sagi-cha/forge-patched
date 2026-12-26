@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-    <schema id="org.gnome.shell.extensions.forge" path="/org/gnome/shell/extensions/forge/">
+    <schema id="org.gnome.shell.extensions.forge-patched" path="/org/gnome/shell/extensions/forge-patched/">
         <!-- Main Settings -->
         <key type="b" name="focus-border-toggle">
             <default>true</default>
@@ -66,6 +66,11 @@
         <key type="b" name="quick-settings-enabled">
             <default>true</default>
             <summary>Forge quick settings toggle</summary>
+        </key>
+
+        <key type="b" name="show-indicator-enabled">
+            <default>true</default>
+            <summary>Show the Forge icon in the panel while tiling is enabled</summary>
         </key>
 
         <key type="s" name="workspace-skip-tile">
@@ -164,24 +169,41 @@
             <summary>Which monitor receives a new window: 'cursor' (pointer monitor), 'focused-window' (focused window's monitor), 'gnome' (leave it to GNOME)</summary>
         </key>
 
-        <!-- Animations -->
+        <key type="b" name="focus-new-window-enabled">
+            <default>true</default>
+            <summary>Give keyboard focus to a new window when it opens</summary>
+        </key>
+
+        <!-- Tile move animation -->
         <key type="s" name="window-animation-style">
             <default>'default'</default>
-            <summary>Window open/close/minimize animation style: 'default' (native GNOME), 'hyprland' (bouncy overshoot), 'glide' (smooth slide)</summary>
+            <summary>Tile move animation style: 'default' (off), 'smooth', 'snappy', 'custom'</summary>
         </key>
 
-        <key type="i" name="window-animation-duration">
-            <default>300</default>
-            <summary>Duration in milliseconds for window animations</summary>
+        <key type="u" name="window-animation-duration">
+            <default>220</default>
+            <summary>Tile move animation duration in milliseconds</summary>
         </key>
 
-        <key type="s" name="workspace-animation-style">
-            <default>'none'</default>
-            <summary>Workspace switch animation style: 'none' (default GNOME), 'slide' (windows slide, wallpaper static), 'swing' (Hyprland-style overshoot, wallpaper static)</summary>
+        <key type="s" name="window-animation-curve">
+            <default>'0.25,1,0.5,1'</default>
+            <summary>Cubic-bezier control points (x1,y1,x2,y2) used by the 'custom' animation style</summary>
+        </key>
+
+        <!-- Auto-float rules: JSON array of {"field":"title"|"process","pattern":"regex"} -->
+        <key type="s" name="float-rules">
+            <default>'[]'</default>
+            <summary>Regex rules that make matching windows float instead of tile</summary>
+        </key>
+
+        <!-- Minimum size aware layout -->
+        <key type="b" name="min-size-aware-layout">
+            <default>true</default>
+            <summary>Shrink neighbouring tiles when a window cannot fit below its minimum size</summary>
         </key>
 
     </schema>
-    <schema id="org.gnome.shell.extensions.forge.keybindings" path="/org/gnome/shell/extensions/forge/keybindings/">
+    <schema id="org.gnome.shell.extensions.forge-patched.keybindings" path="/org/gnome/shell/extensions/forge-patched/keybindings/">
         <!-- Keybinding Settings -->
         <key type="as" name="focus-border-toggle">
             <default><![CDATA[['<Super>x']]]></default>
