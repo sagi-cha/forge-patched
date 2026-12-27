@@ -144,6 +144,15 @@
             <default>true</default>
             <summary>Enable auto split or quarter-tiling based based on smaller side</summary>
         </key>
+        <key type="b" name="auto-split-follow-cursor">
+            <default>false</default>
+            <summary>Split new windows toward the pointer side when it is near a window edge</summary>
+        </key>
+        <key type="u" name="auto-split-zone-size">
+            <default>25</default>
+            <range min="5" max="45"/>
+            <summary>Percentage of the window edge that triggers a side when following the pointer</summary>
+        </key>
         <key type="b" name="preview-hint-enabled">
             <default>true</default>
             <summary>Whether to show preview hint DND</summary>
